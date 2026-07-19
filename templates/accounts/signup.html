@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-shell">
+    <aside class="auth-panel">
+        <div>
+            <p>Join Tiny Market</p>
+            <h1>안전한 중고거래 계정을 만들어보세요.</h1>
+            <p>상품 등록, 찜, 마이페이지 기능을 사용하려면 계정이 필요합니다.</p>
+            <div class="auth-points">
+                <div class="auth-point"><span>1</span><span>비밀번호는 평문이 아닌 해시로 저장됩니다.</span></div>
+                <div class="auth-point"><span>2</span><span>입력값 검증으로 잘못된 가입 요청을 줄입니다.</span></div>
+                <div class="auth-point"><span>3</span><span>로그인 후 내 상품과 찜한 상품을 관리할 수 있습니다.</span></div>
+            </div>
+        </div>
+        <p>Tiny Market · Start with a safer account</p>
+    </aside>
+
+    <section class="auth-card">
+        <h2>회원가입</h2>
+        <p class="muted">아이디와 비밀번호를 설정해 Tiny Market을 시작하세요.</p>
+
+        <form class="auth-form" method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                {{ form.non_field_errors }}
+            {% endif %}
+
+            <div class="field">
+                <label for="{{ form.username.id_for_label }}">아이디</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+                {% if form.username.help_text %}
+                    <span class="field-help">{{ form.username.help_text }}</span>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.email.id_for_label }}">이메일</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.password1.id_for_label }}">비밀번호</label>
+                {{ form.password1 }}
+                {{ form.password1.errors }}
+                <ul class="password-checklist" aria-live="polite">
+                    <li class="password-rule" data-password-rule="length">8자 이상</li>
+                    <li class="password-rule" data-password-rule="letter">영문 포함</li>
+                    <li class="password-rule" data-password-rule="number">숫자 포함</li>
+                    <li class="password-rule" data-password-rule="common">흔한 비밀번호가 아님</li>
+                </ul>
+            </div>
+
+            <div class="field">
+                <label for="{{ form.password2.id_for_label }}">비밀번호 확인</label>
+                {{ form.password2 }}
+                {{ form.password2.errors }}
+                <ul class="password-checklist" aria-live="polite">
+                    <li class="password-rule" data-password-rule="match">비밀번호가 일치</li>
+                </ul>
+            </div>
+
+            <button class="auth-submit" type="submit">계정 만들기</button>
+        </form>
+
+        <p class="auth-switch">이미 계정이 있나요? <a href="{% url 'login' %}">로그인</a></p>
+    </section>
+</section>
+<script>
+    const passwordInput = document.getElementById("id_password1");
+    const passwordConfirmInput = document.getElementById("id_password2");
+    const ruleElements = Array.from(document.querySelectorAll("[data-password-rule]"));
+    const commonPasswords = new Set(["password", "password123", "12345678", "qwerty123", "admin1234"]);
+
+    function setRule(name, isValid) {
+        ruleElements
+            .filter((element) => element.dataset.passwordRule === name)
+            .forEach((element) => element.classList.toggle("is-valid", isValid));
+    }
+
+    function updatePasswordRules() {
+        const password = passwordInput.value;
+        const confirmation = passwordConfirmInput.value;
+        setRule("length", password.length >= 8);
+        setRule("letter", /[A-Za-z]/.test(password));
+        setRule("number", /\d/.test(password));
+        setRule("common", password.length > 0 && !commonPasswords.has(password.toLowerCase()) && !/^\d+$/.test(password));
+        setRule("match", password.length > 0 && password === confirmation);
+    }
+
+    if (passwordInput && passwordConfirmInput) {
+        passwordInput.addEventListener("input", updatePasswordRules);
+        passwordConfirmInput.addEventListener("input", updatePasswordRules);
+        updatePasswordRules();
+    }
+</script>
+{% endblock %}

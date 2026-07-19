@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="my-page-shell">
+    <div class="profile-summary">
+        <div>
+            <p class="section-kicker">내 활동 요약</p>
+            <h1>{{ user.username }}님의 마이페이지</h1>
+            <p>등록한 상품과 찜한 상품을 한 곳에서 확인하고 바로 관리할 수 있습니다.</p>
+        </div>
+        <a class="button" href="{% url 'product_create' %}">상품 등록</a>
+    </div>
+
+    <div class="metric-grid">
+        <article class="metric-card">
+            <span>등록 상품</span>
+            <strong>{{ my_product_count }}</strong>
+        </article>
+        <article class="metric-card">
+            <span>찜한 상품</span>
+            <strong>{{ favorite_count }}</strong>
+        </article>
+        <article class="metric-card">
+            <span>구매 요청</span>
+            <strong>{{ purchase_request_count }}</strong>
+        </article>
+        <article class="metric-card">
+            <span>받은 요청</span>
+            <strong>{{ received_purchase_request_count }}</strong>
+        </article>
+    </div>
+
+    <section class="dashboard-section">
+        <div class="section-heading">
+            <div>
+                <p class="section-kicker">판매 관리</p>
+                <h2>내가 등록한 상품</h2>
+            </div>
+            <a href="{% url 'product_create' %}">새 상품 등록</a>
+        </div>
+
+        <div class="product-row-list">
+            {% for product in my_products %}
+                <article class="product-row">
+                    <img class="product-thumb" src="{{ product.image.url }}" alt="{{ product.title }}">
+                    <div class="product-row-main">
+                        <div class="product-meta">
+                            <span>{{ product.category.name }}</span>
+                            <span class="status-pill">{{ product.get_status_display }}</span>
+                        </div>
+                        <h3><a href="{% url 'product_detail' product.pk %}">{{ product.title }}</a></h3>
+                        <p>{{ product.price }}원</p>
+                    </div>
+                    <div class="row-actions">
+                        <a class="button secondary" href="{% url 'product_update' product.pk %}">수정</a>
+                        <a class="button" href="{% url 'product_detail' product.pk %}">상세</a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>아직 등록한 상품이 없습니다.</h3>
+                    <p>첫 상품을 등록하면 이곳에서 상태와 수정 화면으로 바로 이동할 수 있습니다.</p>
+                    <a class="button" href="{% url 'product_create' %}">상품 등록하기</a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="section-heading">
+            <div>
+                <p class="section-kicker">판매 요청함</p>
+                <h2>받은 구매 요청</h2>
+            </div>
+        </div>
+
+        <div class="product-row-list">
+            {% for purchase in received_purchase_requests %}
+                <article class="product-row">
+                    <img class="product-thumb" src="{{ purchase.product.image.url }}" alt="{{ purchase.product.title }}">
+                    <div class="product-row-main">
+                        <div class="product-meta">
+                            <span>요청자: {{ purchase.buyer.username }}</span>
+                            <span class="status-pill">{{ purchase.get_status_display }}</span>
+                        </div>
+                        <h3><a href="{% url 'product_detail' purchase.product.pk %}">{{ purchase.product.title }}</a></h3>
+                        <p>{{ purchase.product.price }}원</p>
+                    </div>
+                    <div class="row-actions">
+                        <a class="button" href="{% url 'product_detail' purchase.product.pk %}">상세</a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>아직 받은 구매 요청이 없습니다.</h3>
+                    <p>다른 사용자가 내 상품에 구매 요청을 보내면 이곳에서 확인할 수 있습니다.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="section-heading">
+            <div>
+                <p class="section-kicker">거래 요청</p>
+                <h2>내 구매 요청</h2>
+            </div>
+            <a href="{% url 'product_list' %}">더 둘러보기</a>
+        </div>
+
+        <div class="product-row-list">
+            {% for purchase in purchase_requests %}
+                <article class="product-row">
+                    <img class="product-thumb" src="{{ purchase.product.image.url }}" alt="{{ purchase.product.title }}">
+                    <div class="product-row-main">
+                        <div class="product-meta">
+                            <span>{{ purchase.product.category.name }}</span>
+                            <span>{{ purchase.product.seller.username }}</span>
+                            <span class="status-pill">{{ purchase.get_status_display }}</span>
+                        </div>
+                        <h3><a href="{% url 'product_detail' purchase.product.pk %}">{{ purchase.product.title }}</a></h3>
+                        <p>{{ purchase.product.price }}원</p>
+                    </div>
+                    <div class="row-actions">
+                        <a class="button" href="{% url 'product_detail' purchase.product.pk %}">상세</a>
+                        {% if purchase.status == "requested" %}
+                            <form method="post" action="{% url 'purchase_cancel' purchase.product.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="secondary">요청 취소</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>아직 구매 요청이 없습니다.</h3>
+                    <p>상품 상세 페이지에서 구매 요청을 보내면 이곳에서 상태를 확인할 수 있습니다.</p>
+                    <a class="button" href="{% url 'product_list' %}">상품 둘러보기</a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="section-heading">
+            <div>
+                <p class="section-kicker">관심 목록</p>
+                <h2>찜한 상품</h2>
+            </div>
+            <a href="{% url 'product_list' %}">상품 둘러보기</a>
+        </div>
+
+        <div class="product-row-list">
+            {% for product in favorite_products %}
+                <article class="product-row">
+                    <img class="product-thumb" src="{{ product.image.url }}" alt="{{ product.title }}">
+                    <div class="product-row-main">
+                        <div class="product-meta">
+                            <span>{{ product.category.name }}</span>
+                            <span>{{ product.seller.username }}</span>
+                            <span class="status-pill">{{ product.get_status_display }}</span>
+                        </div>
+                        <h3><a href="{% url 'product_detail' product.pk %}">{{ product.title }}</a></h3>
+                        <p>{{ product.price }}원</p>
+                    </div>
+                    <div class="row-actions">
+                        <a class="button" href="{% url 'product_detail' product.pk %}">상세</a>
+                        <form method="post" action="{% url 'favorite_toggle' product.pk %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{% url 'my_page' %}">
+                            <button type="submit" class="secondary">찜 취소</button>
+                        </form>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>아직 찜한 상품이 없습니다.</h3>
+                    <p>관심 있는 상품을 찜하면 이곳에서 빠르게 다시 확인할 수 있습니다.</p>
+                    <a class="button" href="{% url 'product_list' %}">상품 둘러보기</a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

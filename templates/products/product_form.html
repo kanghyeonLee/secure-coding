@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="product-form-shell">
+    <aside class="product-form-guide">
+        <p>Tiny Market Listing</p>
+        <h1>{% if mode == "create" %}새 상품 등록{% else %}상품 정보 수정{% endif %}</h1>
+        <p>상품을 빠르게 이해할 수 있도록 이미지, 가격, 상태, 설명을 명확하게 입력하세요.</p>
+        <ul>
+            <li>이미지는 필수이며 JPG, PNG, GIF, WEBP만 허용됩니다.</li>
+            <li>기타 카테고리는 직접 입력으로 세분화할 수 있습니다.</li>
+            <li>등록 후 수정과 삭제는 작성자만 가능합니다.</li>
+        </ul>
+    </aside>
+
+    <section class="product-form-card">
+        <form class="product-form" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                {{ form.non_field_errors }}
+            {% endif %}
+
+            <div class="field">
+                <label for="{{ form.title.id_for_label }}">상품명</label>
+                {{ form.title }}
+                {{ form.title.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.category.id_for_label }}">카테고리</label>
+                {{ form.category }}
+                {{ form.category.errors }}
+            </div>
+
+            <div class="field custom-category-field is-hidden" data-custom-category-field>
+                <label for="{{ form.custom_category.id_for_label }}">직접 입력</label>
+                {{ form.custom_category }}
+                {{ form.custom_category.errors }}
+                <span class="field-help">{{ form.custom_category.help_text }}</span>
+            </div>
+
+            <div class="field">
+                <label for="{{ form.price.id_for_label }}">가격</label>
+                {{ form.price }}
+                {{ form.price.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.status.id_for_label }}">거래 상태</label>
+                {{ form.status }}
+                {{ form.status.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.image.id_for_label }}">상품 이미지</label>
+                {{ form.image }}
+                {{ form.image.errors }}
+                <span class="field-help">2MB 이하의 JPG, PNG, GIF, WEBP 이미지를 업로드하세요.</span>
+            </div>
+
+            <div class="field">
+                <label for="{{ form.description.id_for_label }}">상품 설명</label>
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+            <button type="submit">저장</button>
+        </form>
+    </section>
+</section>
+<script>
+    const categorySelect = document.getElementById("id_category");
+    const customCategoryField = document.querySelector("[data-custom-category-field]");
+
+    function syncCustomCategoryField() {
+        if (!categorySelect || !customCategoryField) {
+            return;
+        }
+        const selectedText = categorySelect.options[categorySelect.selectedIndex]?.text.trim();
+        customCategoryField.classList.toggle("is-hidden", selectedText !== "기타");
+    }
+
+    if (categorySelect) {
+        categorySelect.addEventListener("change", syncCustomCategoryField);
+        syncCustomCategoryField();
+    }
+</script>
+{% endblock %}

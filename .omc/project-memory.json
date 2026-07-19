@@ -1,0 +1,171 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1784440255023,
+  "projectRoot": "/Users/lkhlkh0823/university/whs/hw/secure-coding",
+  "techStack": {
+    "languages": [
+      {
+        "name": "Python",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "requirements.txt"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": "pip",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "docs"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "accounts": {
+      "path": "accounts",
+      "purpose": null,
+      "fileCount": 8,
+      "lastAccessed": 1784440254918,
+      "keyFiles": [
+        "__init__.py",
+        "admin.py",
+        "apps.py",
+        "forms.py",
+        "models.py"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 1,
+      "lastAccessed": 1784440254926,
+      "keyFiles": [
+        "image-sources.md"
+      ]
+    },
+    "media": {
+      "path": "media",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1784440254935,
+      "keyFiles": []
+    },
+    "products": {
+      "path": "products",
+      "purpose": null,
+      "fileCount": 8,
+      "lastAccessed": 1784440254941,
+      "keyFiles": [
+        "__init__.py",
+        "admin.py",
+        "apps.py",
+        "forms.py",
+        "models.py"
+      ]
+    },
+    "templates": {
+      "path": "templates",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1784440254945,
+      "keyFiles": [
+        "base.html"
+      ]
+    },
+    "tiny_market": {
+      "path": "tiny_market",
+      "purpose": null,
+      "fileCount": 5,
+      "lastAccessed": 1784440254951,
+      "keyFiles": [
+        "__init__.py",
+        "asgi.py",
+        "settings.py",
+        "urls.py",
+        "wsgi.py"
+      ]
+    },
+    "accounts/migrations": {
+      "path": "accounts/migrations",
+      "purpose": "Database migrations",
+      "fileCount": 1,
+      "lastAccessed": 1784440254958,
+      "keyFiles": [
+        "__init__.py"
+      ]
+    },
+    "products/migrations": {
+      "path": "products/migrations",
+      "purpose": "Database migrations",
+      "fileCount": 4,
+      "lastAccessed": 1784440254980,
+      "keyFiles": [
+        "0001_initial.py",
+        "0002_default_categories.py",
+        "0003_purchase.py"
+      ]
+    },
+    "products/static": {
+      "path": "products/static",
+      "purpose": "Static files",
+      "fileCount": 0,
+      "lastAccessed": 1784440254987,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "README.md",
+      "accessCount": 1,
+      "lastAccessed": 1784440354786,
+      "type": "file"
+    },
+    {
+      "path": "products/test_security.py",
+      "accessCount": 1,
+      "lastAccessed": 1784440542944,
+      "type": "file"
+    },
+    {
+      "path": "accounts/test_security.py",
+      "accessCount": 1,
+      "lastAccessed": 1784440573386,
+      "type": "file"
+    },
+    {
+      "path": "products/views.py",
+      "accessCount": 1,
+      "lastAccessed": 1784446671329,
+      "type": "file"
+    },
+    {
+      "path": "products/forms.py",
+      "accessCount": 1,
+      "lastAccessed": 1784446686085,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

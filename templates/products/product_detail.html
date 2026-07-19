@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="product-detail-shell">
+    <div class="product-detail-media">
+        <img class="product-detail-image" src="{{ product.image.url }}" alt="{{ product.title }}">
+    </div>
+
+    <article class="product-detail-panel">
+        <div class="product-meta">
+            <span>{{ product.category.name }}</span>
+            <span class="status-pill">{{ product.get_status_display }}</span>
+        </div>
+        <h1>{{ product.title }}</h1>
+        <p class="detail-price">{{ product.price }}원</p>
+        <p class="detail-description">{{ product.description }}</p>
+
+        <dl class="detail-facts">
+            <div>
+                <dt>판매자</dt>
+                <dd>{{ product.seller.username }}</dd>
+            </div>
+            <div>
+                <dt>등록일</dt>
+                <dd>{{ product.created_at|date:"Y.m.d" }}</dd>
+            </div>
+        </dl>
+
+        {% if can_favorite %}
+            <form method="post" action="{% url 'favorite_toggle' product.pk %}" class="detail-action-form">
+                {% csrf_token %}
+                <button type="submit">{% if is_favorited %}찜 취소{% else %}찜하기{% endif %}</button>
+            </form>
+            {% if can_purchase %}
+                <a class="button secondary detail-link-button" href="{% url 'purchase_request' product.pk %}">구매 요청</a>
+            {% endif %}
+        {% elif not user.is_authenticated %}
+            <a class="button" href="{% url 'login' %}?next={% url 'product_detail' product.pk %}">로그인 후 찜하기</a>
+        {% endif %}
+    </article>
+</section>
+
+{% if is_owner %}
+    <section class="owner-panel">
+        <div>
+            <p class="section-kicker">판매자 관리</p>
+            <h2>내 상품 관리</h2>
+            <p class="muted">상품 정보 수정, 거래 상태 변경, 삭제를 수행할 수 있습니다.</p>
+        </div>
+
+        <div class="owner-actions">
+            <a class="button secondary" href="{% url 'product_update' product.pk %}">상품 수정</a>
+            <form method="post" action="{% url 'product_status' product.pk %}" class="status-form">
+                {% csrf_token %}
+                <select name="status" aria-label="거래 상태">
+                    {% for value, label in product.Status.choices %}
+                        <option value="{{ value }}" {% if product.status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">상태 변경</button>
+            </form>
+            <form method="post" action="{% url 'product_delete' product.pk %}" onsubmit="return confirm('정말 삭제하시겠습니까?');">
+                {% csrf_token %}
+                <button type="submit" class="danger">삭제</button>
+            </form>
+        </div>
+    </section>
+{% endif %}
+{% endblock %}
