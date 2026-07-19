@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-title">
+    <div>
+        <h1>오늘 올라온 상품</h1>
+        <p class="muted">필요한 물건을 빠르게 찾고, 마음에 드는 상품은 찜해두세요.</p>
+    </div>
+    {% if user.is_authenticated %}
+        <a class="button" href="{% url 'product_create' %}">상품 등록</a>
+    {% endif %}
+</section>
+
+{% if featured_products %}
+    <section class="featured-slider" aria-label="추천 상품 슬라이더">
+        {% for product in featured_products %}
+            <a class="slide {% if forloop.first %}is-active{% endif %}" href="{% url 'product_detail' product.pk %}" data-slide>
+                <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                <span class="slide-copy">
+                    <h2>{{ product.title }}</h2>
+                    <p>{{ product.category.name }} · {{ product.get_status_display }} · {{ product.price }}원</p>
+                    <span class="button">상세 보기</span>
+                </span>
+            </a>
+        {% endfor %}
+        <div class="slide-dots" aria-hidden="true">
+            {% for product in featured_products %}
+                <span class="slide-dot {% if forloop.first %}is-active{% endif %}" data-slide-dot></span>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+
+<form class="toolbar" method="get">
+    <input type="search" name="q" value="{{ query }}" placeholder="상품명, 설명, 카테고리 검색">
+    <select name="category">
+        <option value="">전체 카테고리</option>
+        {% for category in categories %}
+            <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">검색</button>
+</form>
+
+{% if products %}
+    <div class="grid">
+        {% for product in products %}
+            <article class="card">
+                <img class="product-image" src="{{ product.image.url }}" alt="{{ product.title }}">
+                <h2><a href="{% url 'product_detail' product.pk %}">{{ product.title }}</a></h2>
+                <p>{{ product.category.name }} · {{ product.get_status_display }}</p>
+                <p>{{ product.price }}원</p>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>등록된 상품이 없습니다.</p>
+{% endif %}
+
+<script>
+    const slides = Array.from(document.querySelectorAll("[data-slide]"));
+    const dots = Array.from(document.querySelectorAll("[data-slide-dot]"));
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        slides.forEach((slide, slideIndex) => {
+            slide.classList.toggle("is-active", slideIndex === index);
+        });
+        dots.forEach((dot, dotIndex) => {
+            dot.classList.toggle("is-active", dotIndex === index);
+        });
+    }
+
+    if (slides.length > 1) {
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }, 4000);
+    }
+</script>
+{% endblock %}

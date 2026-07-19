@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-shell">
+    <aside class="auth-panel">
+        <div>
+            <p>Welcome back</p>
+            <h1>안전한 중고거래를 다시 시작하세요.</h1>
+            <p>찜한 상품과 내가 올린 상품을 한 곳에서 확인하고, 필요한 물건을 빠르게 찾아보세요.</p>
+            <div class="auth-points">
+                <div class="auth-point"><span>1</span><span>세션 기반 로그인으로 계정을 보호합니다.</span></div>
+                <div class="auth-point"><span>2</span><span>상품 수정과 삭제는 작성자만 가능합니다.</span></div>
+                <div class="auth-point"><span>3</span><span>모든 변경 요청은 CSRF 토큰으로 검증합니다.</span></div>
+            </div>
+        </div>
+        <p>Tiny Market · Secure second-hand shopping</p>
+    </aside>
+
+    <section class="auth-card">
+        <h2>로그인</h2>
+        <p class="muted">계정 정보를 입력하고 상품을 등록하거나 찜 목록을 확인하세요.</p>
+
+        <form class="auth-form" method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                {{ form.non_field_errors }}
+            {% endif %}
+
+            <div class="field">
+                <label for="{{ form.username.id_for_label }}">아이디</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.password.id_for_label }}">비밀번호</label>
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+
+            <button class="auth-submit" type="submit">로그인</button>
+        </form>
+
+        <div class="sample-account">
+            샘플 계정: <code>seller1</code> / <code>SecurePass123!</code>
+        </div>
+
+        <p class="auth-switch">계정이 없나요? <a href="{% url 'signup' %}">회원가입</a></p>
+    </section>
+</section>
+{% endblock %}
