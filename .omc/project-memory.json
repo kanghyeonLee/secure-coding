@@ -153,6 +153,18 @@
       "accessCount": 1,
       "lastAccessed": 1784440573386,
       "type": "file"
+    },
+    {
+      "path": "products/views.py",
+      "accessCount": 1,
+      "lastAccessed": 1784446671329,
+      "type": "file"
+    },
+    {
+      "path": "products/forms.py",
+      "accessCount": 1,
+      "lastAccessed": 1784446686085,
+      "type": "file"
     }
   ],
   "userDirectives": []

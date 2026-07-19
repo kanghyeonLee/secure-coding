@@ -25,6 +25,10 @@ class ProductImageField(forms.ImageField):
         if not image:
             raise forms.ValidationError("Product image is required.")
 
+        suffixes = Path(image.name).suffixes
+        if len(suffixes) > 1:
+            raise forms.ValidationError("Image file name must have a single extension.")
+
         extension = Path(image.name).suffix.lower()
         if extension not in ALLOWED_IMAGE_EXTENSIONS:
             raise forms.ValidationError("Only JPG, PNG, GIF, or WEBP images are allowed.")

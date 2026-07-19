@@ -20,7 +20,7 @@ def product_list(request):
             | Q(description__icontains=query)
             | Q(category__name__icontains=query)
         )
-    if selected_category:
+    if selected_category.isdigit():
         products = products.filter(category_id=selected_category)
 
     featured_products = products[:5]
